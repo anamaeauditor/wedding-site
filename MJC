@@ -1,0 +1,262 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ana & Partner — Wedding Invitation</title>
+  <meta name="description" content="You're invited to celebrate our wedding! Please RSVP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffdf9;
+      --text: #222;
+      --muted: #5b5b5b;
+      --brand: #8a6d5c;  /* warm taupe */
+      --accent: #c0a999; /* light taupe */
+      --card: #ffffff;
+      --ring: rgba(138,109,92,0.25);
+      --success: #2e7d32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    header.hero {
+      min-height: 80vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(255,255,255,0.0)), url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      color: white;
+      padding: 2rem;
+      position: relative;
+    }
+    header .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.25), rgba(0,0,0,0.15));
+    }
+    header .content {
+      position: relative; z-index: 1; max-width: 900px;
+    }
+    .names {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      margin: 0 0 0.5rem;
+      letter-spacing: 1px;
+    }
+    .amp { color: #f3e9e1; }
+    .sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      opacity: 0.95;
+    }
+    .date {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    main { max-width: 1000px; margin: -3rem auto 4rem; padding: 0 1rem; }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 900px) {
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .card { padding: 1.5rem; }
+    }
+    h2, h3 {
+      font-family: "Playfair Display", serif;
+      color: var(--brand);
+      margin: 0.2rem 0 0.6rem;
+    }
+    p { margin: 0.4rem 0 0.8rem; color: var(--muted); }
+    .info-row { display: grid; grid-template-columns: 130px 1fr; gap: 0.75rem; }
+    .badge {
+      display: inline-block; background: #f6f1ed; color: #6f584b; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.85rem;
+      border: 1px solid #e7dcd5;
+    }
+    .map {
+      width: 100%; border: 0; border-radius: 14px; height: 300px;
+    }
+    form {
+      display: grid; gap: 0.75rem; margin-top: 0.5rem;
+    }
+    label { font-weight: 600; color: var(--brand); font-size: 0.95rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid #e6ded8;
+      border-radius: 10px;
+      background: white;
+      font: inherit;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+    button {
+      background: var(--brand);
+      color: white;
+      padding: 0.85rem 1rem;
+      border: none; border-radius: 12px;
+      font-weight: 600; cursor: pointer;
+      transition: transform 0.05s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 8px 18px rgba(138,109,92,0.25);
+    }
+    button:hover { background: #7a5f50; }
+    button:active { transform: translateY(1px); }
+    .note { font-size: 0.9rem; color: var(--muted); }
+    .success { color: var(--success); font-weight: 600; margin-top: 0.25rem; }
+    .center { text-align: center; }
+    footer {
+      text-align: center; color: var(--muted);
+      padding: 2rem 1rem 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" role="banner" aria-label="Wedding hero section">
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="content">
+      <h1 class="names">Ana <span class="amp">&amp;</span> Partner</h1>
+      <div class="sub">Together with their families, joyfully invite you to celebrate their wedding</div>
+      <div class="date">Saturday • 12 September 2026 • 3:00 PM</div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="grid-2">
+      <section class="card" aria-labelledby="when-where">
+        <h2 id="when-where">When & Where</h2>
+        <div class="info-row"><strong>Date</strong><div>September 12, 2026 (Saturday)</div></div>
+        <div class="info-row"><strong>Time</strong><div>3:00 PM — Ceremony • 5:30 PM — Reception</div></div>
+        <div class="info-row"><strong>Venue</strong><div>Oceanview Garden Pavilion, Tagbilaran City, Bohol</div></div>
+        <div class="info-row"><strong>Attire</strong><div>Garden formal <span class="badge">No white, please</span></div></div>
+        <p class="note">Parking available on-site. Shuttle from Plaza Rizal at 2:00 PM.</p>
+      </section>
+
+      <section class="card" aria-labelledby="schedule">
+        <h2 id="schedule">Schedule</h2>
+        <ul>
+          <li><strong>2:30 PM</strong> — Guest Arrival & Seating</li>
+          <li><strong>3:00 PM</strong> — Ceremony</li>
+          <li><strong>4:00 PM</strong> — Cocktails & Photos</li>
+          <li><strong>5:30 PM</strong> — Reception & Dinner</li>
+          <li><strong>8:00 PM</strong> — Program & Dancing</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="map">
+      <h2 id="map">Map</h2>
+      <p class="note">Tap for directions. If using ride-hailing, search “Oceanview Garden Pavilion”.</p>
+      <!-- Replace src below with your Google Maps embed link -->
+      <iframe class="map" loading="lazy" allowfullscreen
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d806.692...">
+      </iframe>
+    </section>
+
+    <section class="card" aria-labelledby="rsvp">
+      <h2 id="rsvp">RSVP</h2>
+      <p>Please RSVP by <strong>August 15, 2026</strong>. We can’t wait to celebrate with you!</p>
+
+      <!-- Netlify Forms: IMPORTANT: keep data-netlify and a hidden form-name input -->
+      <form name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="rsvpForm">
+        <input type="hidden" name="form-name" value="rsvp">
+        <p hidden>
+          <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+        </p>
+
+        <label for="fullName">Full Name *</label>
+        <input id="fullName" name="Full Name" type="text" required placeholder="e.g., Maria D. Santos" />
+
+        <label for="email">Email *</label>
+        <input id="email" name="Email" type="email" required placeholder="maria@example.com" />
+
+        <label for="attendance">Will you attend? *</label>
+        <select id="attendance" name="Attendance" required>
+          <option value="">Select one</option>
+          <option>Yes, can’t wait!</option>
+          <option>Sorry, can’t make it</option>
+        </select>
+
+        <div id="guestCountGroup" style="display:none">
+          <label for="guests">How many guests (including you)?</label>
+          <select id="guests" name="Guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </div>
+
+        <label for="meal">Meal Preference</label>
+        <select id="meal" name="Meal Preference">
+          <option>No preference</option>
+          <option>Chicken</option>
+          <option>Beef</option>
+          <option>Vegetarian</option>
+        </select>
+
+        <label for="message">Song request or message</label>
+        <textarea id="message" name="Message" rows="4" placeholder="Got a song we should play? Any notes for us?"></textarea>
+
+        <button type="submit">Send RSVP</button>
+        <div id="status" role="status" aria-live="polite"></div>
+        <p class="note">Your information will only be used for wedding planning purposes.</p>
+      </form>
+    </section>
+
+    <section class="card center" aria-labelledby="gifts">
+      <h2 id="gifts">Gifts</h2>
+      <p>Your presence is the greatest gift! If you wish to bless us, we appreciate cash gifts or contributions to our future home. Thank you so much.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>With love, Ana & Partner • See you on September 12, 2026</p>
+  </footer>
+
+  <script>
+    // Toggle guest count visibility based on attendance
+    const attendance = document.getElementById('attendance');
+    const guestGroup = document.getElementById('guestCountGroup');
+    const statusEl = document.getElementById('status');
+    const form = document.getElementById('rsvpForm');
+
+    function toggleGuests() {
+      if (attendance.value.startsWith('Yes')) {
+        guestGroup.style.display = 'block';
+      } else {
+        guestGroup.style.display = 'none';
+      }
+    }
+    attendance.addEventListener('change', toggleGuests);
+
+    // Optional: friendly inline success message without redirect
+    form.addEventListener('submit', function(e) {
+      // Let Netlify handle submission. We only show optimistic UI.
+      statusEl.textContent = "Submitting...";
+      statusEl.className = "note";
+      setTimeout(() => {
+        statusEl.textContent = "Thank you! Your RSVP has been received.";
+        statusEl.className = "success";
+        form.reset();
+        toggleGuests();
+      }, 900);
+    });
+  </script>
+</body>
+</html>
